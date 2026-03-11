@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capital Preciso — Soluciones Financieras Estratégicas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#162B5A;--navy-dark:#0E1E42;--navy-mid:#1E3A72;--navy-light:#2A4A8A;
+  --accent:#2563EB;--accent-light:#EEF2FF;
+  --white:#FFFFFF;--gray-50:#F8FAFC;--gray-100:#F2F4F8;--gray-200:#E2E8F0;
+  --gray-300:#CBD5E1;--gray-400:#94A3B8;--gray-600:#475569;--gray-800:#1E293B;
+  --green:#16A34A;--green-light:#F0FDF4;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--gray-800);background:var(--white);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(14,30,66,.97);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07);transition:all .3s}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-badge{width:34px;height:34px;border-radius:8px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:white}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.15}
+.nav-logo-text b{font-size:14px;font-weight:700;color:white}
+.nav-logo-text span{font-size:9px;color:rgba(255,255,255,.42);letter-spacing:.1em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:.05rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.7);text-decoration:none;font-size:13px;font-weight:500;padding:.42rem .78rem;border-radius:6px;transition:all .18s}
+.nav-links a:hover{color:white;background:rgba(255,255,255,.09)}
+.nav-cta{display:flex;align-items:center;gap:.6rem}
+.btn-ng{color:rgba(255,255,255,.82);background:transparent;border:1px solid rgba(255,255,255,.22);padding:.4rem .95rem;border-radius:7px;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .2s}
+.btn-ng:hover{background:rgba(255,255,255,.1);color:white}
+.btn-np{background:var(--accent);color:white;border:none;padding:.44rem 1.05rem;border-radius:7px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 2px 10px rgba(37,99,235,.38)}
+.btn-np:hover{background:#1d4ed8;transform:translateY(-1px)}
+
+/* ── INTERMEDIARY TOP BAR ── */
+.int-bar{background:linear-gradient(90deg,var(--navy-dark),#1a3468);border-bottom:1px solid rgba(255,255,255,.07);position:fixed;top:64px;left:0;right:0;z-index:199}
+.int-bar-inner{max-width:1200px;margin:0 auto;padding:7px 2rem;display:flex;align-items:center;justify-content:center;gap:.9rem;flex-wrap:wrap}
+.int-pill{background:rgba(37,99,235,.2);border:1px solid rgba(37,99,235,.34);color:#93C5FD;font-size:10.5px;font-weight:700;padding:2px 10px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.int-txt{font-size:11.5px;color:rgba(255,255,255,.58)}
+.int-txt b{color:rgba(255,255,255,.84);font-weight:600}
+
+/* ── HERO ── */
+.hero{min-height:100vh;padding-top:116px;background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 55%,var(--navy-mid) 100%);position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-grid{position:absolute;inset:0;opacity:.024;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:54px 54px}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 68% 54% at 72% 38%,rgba(37,99,235,.14) 0%,transparent 65%),radial-gradient(ellipse 34% 40% at 8% 78%,rgba(37,99,235,.09) 0%,transparent 55%)}
+.hero-orb{position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.054)}
+.o1{width:570px;height:570px;right:-135px;top:-105px}
+.o2{width:370px;height:370px;right:58px;top:58px}
+.o3{width:175px;height:175px;right:192px;top:192px;background:rgba(37,99,235,.07)}
+.hero-inner{max-width:1200px;margin:0 auto;padding:0 2rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1;width:100%}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(37,99,235,.14);border:1px solid rgba(37,99,235,.3);color:#93C5FD;padding:5px 13px;border-radius:100px;font-size:10.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-bottom:1.4rem;animation:fu .65s ease both}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#60A5FA;box-shadow:0 0 7px #60A5FA;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.45rem,4.1vw,3.6rem);font-weight:700;color:white;line-height:1.1;letter-spacing:-.022em;margin-bottom:1.25rem;animation:fu .65s .1s ease both}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#60A5FA,#A5C8FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-sub{font-size:1rem;color:rgba(255,255,255,.6);line-height:1.72;max-width:440px;margin-bottom:2.1rem;animation:fu .65s .2s ease both}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;animation:fu .65s .3s ease both}
+.btn-hp{background:var(--accent);color:white;padding:.8rem 1.8rem;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(37,99,235,.42);transition:all .2s;display:inline-flex;align-items:center;gap:7px;border:none;cursor:pointer;font-family:inherit}
+.btn-hp:hover{background:#1d4ed8;transform:translateY(-2px)}
+.btn-hg{background:rgba(255,255,255,.09);color:white;border:1px solid rgba(255,255,255,.22);padding:.8rem 1.8rem;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s}
+.btn-hg:hover{background:rgba(255,255,255,.16)}
+.hero-stats{display:flex;gap:2.1rem;margin-top:3rem;padding-top:1.9rem;border-top:1px solid rgba(255,255,255,.1);animation:fu .65s .4s ease both}
+.sn{font-family:'Playfair Display',serif;font-size:1.85rem;font-weight:700;color:white;line-height:1}
+.sl{font-size:11px;color:rgba(255,255,255,.46);margin-top:4px;font-weight:500}
+/* hero cards */
+.hero-cards{position:relative;height:480px;animation:fu .65s .22s ease both}
+.hc{position:absolute;background:rgba(255,255,255,.065);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:1.25rem 1.45rem;color:white}
+.hc-main{width:285px;top:52px;left:12px}
+.hc-a{width:192px;top:12px;right:12px;background:rgba(37,99,235,.22);border-color:rgba(37,99,235,.34)}
+.hc-b{width:205px;bottom:52px;right:0;background:rgba(22,163,74,.14);border-color:rgba(22,163,74,.3)}
+.hc-lbl{font-size:9.5px;color:rgba(255,255,255,.46);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;font-weight:600}
+.hc-val{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;color:white;line-height:1;margin-bottom:3px}
+.hc-desc{font-size:11.5px;color:rgba(255,255,255,.56);line-height:1.45}
+.hc-icon{width:29px;height:29px;border-radius:8px;background:rgba(37,99,235,.3);display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:10px}
+.hc-pill{display:inline-block;margin-top:8px;background:rgba(22,163,74,.2);border:1px solid rgba(22,163,74,.37);color:#86EFAC;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:100px}
+.hc-int{margin-top:9px;background:rgba(255,255,255,.06);border-radius:7px;padding:7px 9px;font-size:10px;color:rgba(255,255,255,.48);border-left:2px solid var(--accent)}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* ── SECTIONS ── */
+section{padding:5.5rem 2rem}
+.container{max-width:1200px;margin:0 auto}
+.sec-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--accent);background:var(--accent-light);padding:4px 13px;border-radius:100px;margin-bottom:.85rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.72rem,2.75vw,2.45rem);font-weight:700;color:var(--navy);line-height:1.15;letter-spacing:-.02em}
+.sec-title em{font-style:normal;color:var(--accent)}
+.sec-sub{font-size:1rem;color:var(--gray-600);line-height:1.72;max-width:540px;margin-top:.65rem}
+.sec-hdr{margin-bottom:2.6rem}
+
+/* ── INT CALLOUT ── */
+.int-callout{background:linear-gradient(135deg,#EFF6FF,#DBEAFE);border:1px solid #BFDBFE;border-radius:12px;padding:1.15rem 1.45rem;margin-bottom:2.2rem;display:flex;align-items:flex-start;gap:11px}
+.int-callout-icon{font-size:1.3rem;flex-shrink:0;margin-top:2px}
+.int-callout-title{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.int-callout-text{font-size:12px;color:var(--gray-600);line-height:1.56}
+
+/* ── NUMBERS STRIP ── */
+.nums-strip{background:var(--navy);padding:2.6rem 2rem}
+.nums-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1)}
+.num-item{background:var(--navy);padding:1.75rem 1.55rem;display:flex;flex-direction:column;gap:.38rem}
+.num-val{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:white;line-height:1}
+.num-val span{font-size:1.1rem;color:var(--accent)}
+.num-lbl{font-size:12px;color:rgba(255,255,255,.53);font-weight:500}
+
+/* ── PRODUCTS GRID ── */
+.prod-bg{background:var(--gray-50)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.pc{background:white;border-radius:13px;border:1px solid var(--gray-200);padding:1.65rem;display:block;text-decoration:none;color:inherit;position:relative;overflow:hidden;transition:all .25s;cursor:pointer;text-align:left;font-family:inherit}
+.pc::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--navy),var(--accent));opacity:0;transition:opacity .25s}
+.pc:hover{border-color:#93C5FD;box-shadow:0 10px 34px rgba(22,43,90,.11);transform:translateY(-3px)}
+.pc:hover::after{opacity:1}
+.pc.dark{background:var(--navy);border-color:var(--navy)}
+.pc.dark .pc-title{color:white}
+.pc.dark .pc-desc{color:rgba(255,255,255,.6)}
+.pc.dark .pc-tag{background:rgba(37,99,235,.22);border-color:rgba(37,99,235,.35);color:#93C5FD}
+.pc.dark .pc-pill{background:rgba(255,255,255,.1);color:rgba(255,255,255,.65)}
+.pc.dark .pc-arrow{color:rgba(255,255,255,.36)}
+.pc.dark .pc-cta-lnk{color:#93C5FD}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.05rem}
+.pc-icon{width:42px;height:42px;border-radius:11px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:18px}
+.pc.dark .pc-icon{background:rgba(255,255,255,.12)}
+.pc-arrow{color:var(--gray-300);font-size:17px;transition:transform .2s}
+.pc:hover .pc-arrow{transform:translate(3px,-3px)}
+.pc-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:var(--accent-light);color:var(--accent);border:1px solid rgba(37,99,235,.18);padding:3px 9px;border-radius:100px;margin-bottom:.52rem}
+.pc-title{font-family:'Playfair Display',serif;font-size:1.07rem;font-weight:600;color:var(--navy);margin-bottom:.42rem;line-height:1.22}
+.pc-desc{font-size:12.5px;color:var(--gray-600);line-height:1.6}
+.pc-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:.85rem}
+.pc-pill{font-size:10.5px;font-weight:500;color:var(--gray-600);background:var(--gray-100);padding:3px 9px;border-radius:100px}
+.pc-cta-lnk{margin-top:.9rem;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--accent)}
+
+/* ── FONDOS GBM ── */
+.inv-bg{background:white}
+.fondos-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:1.8rem}
+.fondo{border-radius:14px;overflow:hidden;border:1px solid var(--gray-200);transition:all .25s}
+.fondo:hover{box-shadow:0 12px 36px rgba(22,43,90,.1);transform:translateY(-3px)}
+.fondo-head{padding:1.45rem 1.75rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.fondo-head.usd{background:linear-gradient(135deg,var(--navy-dark),var(--navy))}
+.fondo-head.mxn{background:linear-gradient(135deg,#0F3460,#1a5276)}
+.fondo-ticker{font-family:'Playfair Display',serif;font-size:1.45rem;font-weight:700;color:white}
+.fondo-name{font-size:11px;color:rgba(255,255,255,.58);margin-top:3px;font-weight:500}
+.fondo-rend{text-align:right}
+.fondo-rend-num{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;color:#86EFAC;line-height:1}
+.fondo-rend-lbl{font-size:9.5px;color:rgba(255,255,255,.48);margin-top:3px}
+.fondo-body{padding:1.45rem 1.75rem;background:white}
+.fr{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--gray-100);gap:.8rem}
+.fr:last-child{border-bottom:none}
+.fr-k{font-size:11.5px;color:var(--gray-400);font-weight:500;white-space:nowrap}
+.fr-v{font-size:12px;font-weight:600;color:var(--gray-800);text-align:right}
+.fbadge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 9px;border-radius:100px}
+.fbadge.g{background:var(--green-light);color:var(--green)}
+.fbadge.b{background:var(--accent-light);color:var(--accent)}
+.fondo-disc{font-size:10px;color:var(--gray-400);margin-top:.9rem;line-height:1.5;font-style:italic;padding-top:.9rem;border-top:1px solid var(--gray-100)}
+.fondo-cta{margin-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+.fondo-phone{font-size:12px;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:6px}
+.fondo-phone span{font-size:10.5px;color:var(--gray-400);font-weight:500;display:block}
+.fondo-btn{background:var(--navy);color:white;padding:.4rem 1rem;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s;border:none;cursor:pointer;font-family:inherit}
+.fondo-btn:hover{background:var(--accent)}
+
+/* ── FX ── */
+.fx-bg{background:var(--gray-50)}
+.fx-lay{display:grid;grid-template-columns:1fr 1fr;gap:3.3rem;align-items:center}
+.fx-vis{background:linear-gradient(140deg,var(--navy-dark),var(--navy));border-radius:17px;padding:2.1rem;position:relative;overflow:hidden}
+.fx-vis::before{content:'';position:absolute;top:-65px;right:-65px;width:230px;height:230px;border-radius:50%;background:rgba(37,99,235,.15)}
+.fxc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);border-radius:11px;padding:1.2rem;color:white;margin-bottom:.85rem;position:relative;z-index:1}
+.fxc:last-child{margin-bottom:0}
+.fx-kpi{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:white;line-height:1}
+.fx-kpi-sub{font-size:10.5px;color:rgba(255,255,255,.44);margin-top:2px}
+.fxc-lbl{font-size:9.5px;color:rgba(255,255,255,.44);text-transform:uppercase;letter-spacing:.09em;margin-bottom:6px;font-weight:600}
+.fxck{display:flex;gap:8px;align-items:flex-start;margin-top:8px}
+.fxdot{width:16px;height:16px;border-radius:50%;background:rgba(22,163,74,.2);border:1px solid rgba(22,163,74,.37);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:9px;color:#86EFAC}
+.fxck-txt{font-size:12.5px;color:rgba(255,255,255,.63);line-height:1.5}
+.fx-feats{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin-top:1.75rem}
+.fxf{background:white;border:1px solid var(--gray-200);border-radius:10px;padding:1.05rem}
+.fxf-icon{font-size:19px;margin-bottom:6px}
+.fxf-title{font-size:12.5px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.fxf-desc{font-size:11.5px;color:var(--gray-600);line-height:1.5}
+.fx-phone-bar{margin-top:1.7rem;background:var(--navy);border-radius:10px;padding:.95rem 1.15rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.fx-phone-lbl{font-size:11px;color:rgba(255,255,255,.55)}
+.fx-phone-num{font-size:1.05rem;font-weight:700;color:white;letter-spacing:.02em}
+.fx-phone-btn{background:var(--accent);color:white;padding:.38rem .9rem;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .2s}
+.fx-phone-btn:hover{background:#1d4ed8}
+
+/* ── CRÉDITO ── */
+.cred-bg{background:white}
+.cred-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.35rem}
+.cc{background:white;border-radius:13px;border:1px solid var(--gray-200);overflow:hidden;transition:all .25s}
+.cc:hover{box-shadow:0 10px 30px rgba(22,43,90,.1);transform:translateY(-3px)}
+.cc-hdr{padding:1.45rem 1.65rem;display:flex;align-items:center;gap:10px}
+.cc-hdr-icon{width:37px;height:37px;border-radius:9px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:16px}
+.cc-hdr-title{font-family:'Playfair Display',serif;font-size:.96rem;font-weight:600;color:white;line-height:1.22}
+.cc-hdr-sub{font-size:10px;color:rgba(255,255,255,.46);margin-top:2px}
+.cc-body{padding:1.45rem 1.65rem}
+.cr{display:flex;justify-content:space-between;align-items:center;padding:.5rem 0;border-bottom:1px solid var(--gray-100);gap:.6rem}
+.cr:last-child{border-bottom:none}
+.cr-k{font-size:11.5px;color:var(--gray-400);font-weight:500}
+.cr-v{font-size:12px;font-weight:700;color:var(--navy)}
+.cr-badge{font-size:10.5px;font-weight:700;background:var(--accent-light);color:var(--accent);padding:2px 8px;border-radius:100px}
+.cc-cta{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--gray-100);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.cc-phone{font-size:12px;font-weight:700;color:var(--navy)}
+.cc-phone span{display:block;font-size:10px;color:var(--gray-400);font-weight:500}
+.btn-cc{font-size:12px;font-weight:700;color:white;background:var(--navy);padding:.37rem .88rem;border-radius:7px;text-decoration:none;transition:background .2s;border:none;cursor:pointer;font-family:inherit}
+.btn-cc:hover{background:var(--accent)}
+
+/* ── LOGÍSTICA ── */
+.log-bg{background:var(--navy);position:relative;overflow:hidden}
+.log-bg::before{content:'';position:absolute;top:-170px;right:-170px;width:540px;height:540px;border-radius:50%;background:radial-gradient(ellipse,rgba(37,99,235,.14),transparent 70%)}
+.log-bg .sec-tag{background:rgba(37,99,235,.2);color:#93C5FD}
+.log-bg .sec-title{color:white}
+.log-bg .sec-sub{color:rgba(255,255,255,.57)}
+.log-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.4rem;position:relative;z-index:1}
+.lg-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:1.6rem 1.45rem;transition:all .25s}
+.lg-card:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);transform:translateY(-3px)}
+.lg-icon{font-size:1.85rem;margin-bottom:.85rem}
+.lg-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:white;margin-bottom:.42rem}
+.lg-desc{font-size:12px;color:rgba(255,255,255,.5);line-height:1.6}
+.log-bottom{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.25rem;position:relative;z-index:1}
+.lgf{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:1.45rem}
+.lgf-title{font-size:12px;font-weight:700;color:rgba(255,255,255,.87);margin-bottom:.85rem}
+.lgf-item{display:flex;align-items:flex-start;gap:9px;margin-bottom:.55rem}
+.lgf-item:last-child{margin-bottom:0}
+.lgdot{width:15px;height:15px;border-radius:50%;background:rgba(37,99,235,.22);border:1px solid rgba(37,99,235,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;font-size:8.5px;color:#93C5FD}
+.lgf-txt{font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.5}
+
+/* ── ALIADOS ── */
+.ali-bg{background:var(--gray-50)}
+.ali-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--gray-200);border:1px solid var(--gray-200);border-radius:13px;overflow:hidden;margin-top:1.9rem}
+.ali-cell{background:white;display:flex;align-items:center;justify-content:center;padding:1.05rem .75rem;font-size:13px;font-weight:700;color:var(--navy);text-align:center;min-height:60px;transition:all .2s;cursor:default}
+.ali-cell:hover{background:var(--accent-light);color:var(--accent)}
+
+/* ── CTA CONTACTO ── */
+.cta-sec{background:white;text-align:center;padding:5.5rem 2rem}
+.cta-box{max-width:700px;margin:0 auto;background:linear-gradient(140deg,var(--navy-dark) 0%,var(--navy) 60%,var(--navy-mid) 100%);border-radius:22px;padding:3.4rem 2.5rem;position:relative;overflow:hidden}
+.cta-box::before{content:'';position:absolute;top:-75px;right:-75px;width:280px;height:280px;border-radius:50%;background:radial-gradient(ellipse,rgba(37,99,235,.2),transparent 70%)}
+.cta-box .sec-tag{background:rgba(37,99,235,.22);color:#93C5FD}
+.cta-title{font-family:'Playfair Display',serif;font-size:1.95rem;font-weight:700;color:white;line-height:1.15;margin:.85rem 0;position:relative;z-index:1}
+.cta-sub{font-size:.97rem;color:rgba(255,255,255,.57);line-height:1.7;margin-bottom:1.9rem;position:relative;z-index:1}
+.cta-phones{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;margin-bottom:1.75rem;position:relative;z-index:1}
+.cta-chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.17);border-radius:10px;padding:.58rem .95rem;text-align:left}
+.cta-chip-lbl{font-size:9.5px;color:rgba(255,255,255,.48);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:2px}
+.cta-chip-num{font-size:14.5px;font-weight:700;color:white}
+.cta-actions{display:flex;gap:.85rem;justify-content:center;flex-wrap:wrap;position:relative;z-index:1}
+.btn-cta-w{background:white;color:var(--navy);padding:.78rem 1.75rem;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none;transition:all .2s;box-shadow:0 4px 14px rgba(0,0,0,.2);border:none;cursor:pointer;font-family:inherit}
+.btn-cta-w:hover{background:var(--gray-100);transform:translateY(-2px)}
+.btn-cta-o{border:1px solid rgba(255,255,255,.24);color:white;background:transparent;padding:.78rem 1.75rem;border-radius:9px;font-size:14px;font-weight:600;text-decoration:none;transition:all .2s}
+.btn-cta-o:hover{background:rgba(255,255,255,.09)}
+
+/* ── FOOTER ── */
+footer{background:var(--navy-dark);padding:3.4rem 2rem 2rem;color:rgba(255,255,255,.53)}
+.foot-inner{max-width:1200px;margin:0 auto}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.4rem;margin-bottom:2.4rem;padding-bottom:2.4rem;border-bottom:1px solid rgba(255,255,255,.07)}
+.foot-brand p{font-size:12px;line-height:1.7;margin-top:.85rem;max-width:245px}
+.foot-logo{display:flex;align-items:center;gap:8px}
+.foot-logo-badge{width:29px;height:29px;background:var(--accent);border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:white}
+.foot-logo b{font-size:13.5px;color:white}
+.foot-phones{margin-top:1rem;font-size:12px;line-height:1.85}
+.foot-phones a{color:rgba(255,255,255,.68);text-decoration:none}
+.foot-phones a:hover{color:white}
+.fcol-title{font-size:10.5px;font-weight:700;color:white;text-transform:uppercase;letter-spacing:.1em;margin-bottom:.85rem}
+.fcol ul{list-style:none}
+.fcol ul li{margin-bottom:.5rem}
+.fcol ul li a{font-size:12px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.fcol ul li a:hover{color:white}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.foot-bottom p{font-size:11px}
+.foot-legal{display:flex;gap:1.2rem}
+.foot-legal a{font-size:11px;color:rgba(255,255,255,.38);text-decoration:none}
+.foot-legal a:hover{color:rgba(255,255,255,.68)}
+.foot-int-note{font-size:10.5px;color:rgba(255,255,255,.35);margin-top:.9rem;padding-top:.9rem;border-top:1px solid rgba(255,255,255,.06);line-height:1.6}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(14,30,66,.78);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:1rem}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:18px;width:100%;max-width:510px;overflow:hidden;box-shadow:0 24px 80px rgba(14,30,66,.45)}
+.modal-head{background:linear-gradient(135deg,var(--navy-dark),var(--navy));padding:1.75rem 1.9rem;display:flex;justify-content:space-between;align-items:flex-start}
+.modal-head-title{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:700;color:white}
+.modal-head-sub{font-size:12px;color:rgba(255,255,255,.55);margin-top:4px}
+.modal-close{background:none;border:none;color:rgba(255,255,255,.58);font-size:21px;cursor:pointer;line-height:1;padding:0;transition:color .2s}
+.modal-close:hover{color:white}
+.modal-body{padding:1.75rem 1.9rem}
+.modal-area-lbl{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:.65rem}
+.modal-opts{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-bottom:1.3rem}
+.mopt{border:2px solid var(--gray-200);border-radius:10px;padding:.82rem;cursor:pointer;transition:all .2s;text-align:left;background:white;font-family:inherit}
+.mopt:hover,.mopt.sel{border-color:var(--accent);background:var(--accent-light)}
+.mopt-icon{font-size:19px;margin-bottom:4px}
+.mopt-label{font-size:12.5px;font-weight:700;color:var(--navy)}
+.mopt-sub{font-size:10.5px;color:var(--gray-400);margin-top:2px}
+.modal-result{background:var(--gray-50);border:1px solid var(--gray-200);border-radius:10px;padding:1.15rem;display:none}
+.modal-result.show{display:block}
+.modal-result-title{font-size:11.5px;font-weight:600;color:var(--gray-600);margin-bottom:.55rem}
+.modal-result-phone{font-size:1.38rem;font-weight:700;color:var(--navy);letter-spacing:.02em}
+.modal-result-desc{font-size:11.5px;color:var(--gray-600);margin-top:5px;line-height:1.55}
+.modal-btns{display:flex;gap:.55rem;margin-top:.95rem;flex-wrap:wrap}
+.btn-call{background:var(--navy);color:white;padding:.52rem 1.1rem;border-radius:8px;font-size:12.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:background .2s}
+.btn-call:hover{background:var(--accent)}
+.btn-wa{background:#25D366;color:white;padding:.52rem 1.1rem;border-radius:8px;font-size:12.5px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px;transition:opacity .2s}
+.btn-wa:hover{opacity:.86}
+.modal-disc{font-size:10px;color:var(--gray-400);margin-top:1.1rem;line-height:1.5;padding-top:1rem;border-top:1px solid var(--gray-100)}
+
+/* ── FLOATING ── */
+.floating{position:fixed;bottom:1.4rem;right:1.4rem;z-index:150;display:flex;flex-direction:column;gap:.5rem;align-items:flex-end}
+.flt-btn{display:flex;align-items:center;gap:7px;padding:.58rem .95rem;border-radius:100px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(0,0,0,.24);transition:all .2s;white-space:nowrap;border:none;cursor:pointer;font-family:inherit}
+.flt-btn.p{background:var(--accent);color:white}
+.flt-btn.p:hover{background:#1d4ed8;transform:translateY(-2px)}
+.flt-btn.w{background:#25D366;color:white}
+.flt-btn.w:hover{opacity:.87}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.v{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-cards{display:none}
+  .nums-inner{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .cred-grid{grid-template-columns:repeat(2,1fr)}
+  .log-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-top{grid-template-columns:1fr 1fr}
+  .fondos-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  nav .nav-links,nav .nav-cta{display:none}
+  section{padding:4rem 1.2rem}
+  .prod-grid{grid-template-columns:1fr}
+  .cred-grid{grid-template-columns:1fr}
+  .ali-grid{grid-template-columns:repeat(3,1fr)}
+  .log-grid{grid-template-columns:1fr}
+  .log-bottom{grid-template-columns:1fr}
+  .fx-lay{grid-template-columns:1fr}
+  .foot-top{grid-template-columns:1fr;gap:1.75rem}
+  .nums-inner{grid-template-columns:repeat(2,1fr)}
+  .modal-opts{grid-template-columns:1fr}
+  .cta-phones{flex-direction:column;align-items:center}
+  .int-bar-inner{padding:6px 1.2rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-badge">CP</div>
+      <div class="nav-logo-text"><b>Capital Preciso</b><span>intermediario financiero</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#inversion">Inversión GBM</a></li>
+      <li><a href="#fx">Líneas FX</a></li>
+      <li><a href="#credito">Crédito</a></li>
+      <li><a href="#logistica">Logística</a></li>
+      <li><a href="#aliados">Aliados</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contacto" class="btn-ng">Contáctanos</a>
+      <button class="btn-np" onclick="openModal()">Solicitar cotización →</button>
+    </div>
+  </div>
+</nav>
+
+<!-- INTERMEDIARY BAR -->
+<div class="int-bar">
+  <div class="int-bar-inner">
+    <span class="int-pill">🤝 Intermediario financiero</span>
+    <span class="int-txt">Capital Preciso <b>no emite productos financieros directamente</b>. Estructuramos la mejor solución del mercado a través de +25 aliados. <b>Toda operación requiere cotización personalizada.</b></span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb o1"></div><div class="hero-orb o2"></div><div class="hero-orb o3"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Intermediario financiero independiente · México</div>
+      <h1>Capital <em>preciso,</em><br>en el momento<br>preciso.</h1>
+      <p class="hero-sub">Somos su intermediario de confianza. Identificamos, estructuramos y gestionamos las mejores soluciones financieras del mercado — crédito, divisas, inversión y logística — a través de más de 25 instituciones aliadas.</p>
+      <div class="hero-actions">
+        <button class="btn-hp" onclick="openModal()">Solicitar cotización →</button>
+        <a href="#productos" class="btn-hg">Ver productos</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="sn">+25</div><div class="sl">Instituciones aliadas</div></div>
+        <div><div class="sn">72h</div><div class="sl">Tiempo de respuesta</div></div>
+        <div><div class="sn">11</div><div class="sl">Líneas de producto</div></div>
+      </div>
+    </div>
+    <div class="hero-cards">
+      <div class="hc hc-main">
+        <div class="hc-icon">🏦</div>
+        <div class="hc-lbl">Crédito simple · Personas Morales</div>
+        <div class="hc-val">$3 mdp</div>
+        <div class="hc-desc">Monto máximo sin garantía hipotecaria. Plazos de 12 a 36 meses.</div>
+        <div class="hc-pill">Respuesta en 72 hrs</div>
+        <div class="hc-int">Operación intermediada a través de red de aliados financieros</div>
+      </div>
+      <div class="hc hc-a">
+        <div class="hc-lbl">Líneas FX · cotizar al</div>
+        <div class="hc-val">$0</div>
+        <div class="hc-desc">Costo de línea · USD & MXN · hasta 7 días</div>
+      </div>
+      <div class="hc hc-b">
+        <div class="hc-lbl">GBMDOL · Rend. 12m</div>
+        <div class="hc-val">3.92%</div>
+        <div class="hc-desc">Fondo deuda USD corto plazo · GBM</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS STRIP -->
+<div class="nums-strip">
+  <div class="nums-inner">
+    <div class="num-item reveal"><div class="num-val">19%<span>–36%</span></div><div class="num-lbl">Tasa anual crédito simple</div></div>
+    <div class="num-item reveal d1"><div class="num-val">3.92<span>%</span></div><div class="num-lbl">Rendimiento GBMDOL últimos 12m (USD)</div></div>
+    <div class="num-item reveal d2"><div class="num-val">$300<span>mdp</span></div><div class="num-lbl">Crédito con garantía hipotecaria</div></div>
+    <div class="num-item reveal d3"><div class="num-val">7<span>días</span></div><div class="num-lbl">Uso de línea FX sin costo</div></div>
+  </div>
+</div>
+
+<!-- PRODUCTOS -->
+<section class="prod-bg" id="productos">
+  <div class="container">
+    <div class="sec-hdr">
+      <div class="sec-tag">Portafolio completo</div>
+      <h2 class="sec-title">Soluciones para cada<br><em>necesidad financiera</em></h2>
+      <p class="sec-sub">Como intermediarios accedemos a las mejores condiciones del mercado. Cada operación se analiza de forma personalizada según el perfil de su empresa.</p>
+    </div>
+    <div class="int-callout reveal">
+      <div class="int-callout-icon">ℹ️</div>
+      <div>
+        <div class="int-callout-title">Capital Preciso actúa como intermediario financiero independiente</div>
+        <div class="int-callout-text">No somos emisores directos de créditos, fondos ni líneas de divisas. Nuestra función es identificar, estructurar y gestionar la mejor solución disponible en el mercado para su empresa a través de +25 instituciones aliadas. Todas las operaciones se cotizan individualmente — sin costo de consulta.</div>
+      </div>
+    </div>
+    <div class="prod-grid">
+      <button class="pc dark reveal" onclick="openModal('fx')">
+        <div class="pc-top"><div class="pc-icon">🌐</div><span class="pc-arrow">↗</span></div>
+        <div class="pc-tag">FX · Divisas · Coberturas</div>
+        <div class="pc-title">Derivados en FX + Líneas FX sin costo</div>
+        <p class="pc-desc">Forwards, options y líneas cambiarias en USD y MXN. Sin costo de línea, hasta 7 días de uso. Precio interbancario en tiempo real.</p>
+        <div class="pc-pills"><span class="pc-pill">Forwards</span><span class="pc-pill">Options</span><span class="pc-pill">Spot</span><span class="pc-pill">$0 costo</span></div>
+        <div class="pc-cta-lnk">Cotizar ahora →</div>
+      </button>
+      <button class="pc reveal d1" onclick="openModal('fx')">
+        <div class="pc-top"><div class="pc-icon">🔄</div><span class="pc-arrow">↗</span></div>
+        <div class="pc-tag">Coberturas</div>
+        <div class="pc-title">Derivados en Commodities</div>
+        <p class="pc-desc">Protección contra volatilidad de materias primas. Energéticos, metales y agrícolas. Convertimos costos variables en fijos y planificables.</p>
+        <div class="pc-pills"><span class="pc-pill">Petróleo · Gas</span><span class="pc-pill">Metales</span><span class="pc-pill">Agrícolas</span></div>
+        <div class="pc-cta-lnk">Cotizar →</div>
+      </button>
+      <button class="pc reveal d2" onclick="openModal('inversion')">
+        <div class="pc-top"><div class="pc-icon">💵</div><span class="pc-arrow">↗</span></div>
+        <div class="pc-tag">Inversión · Fondos GBM</div>
+        <div class="pc-title">Renta Fija · GBMDOL · GBMGUBL</div>
+        <p class="pc-desc">Acceso intermediado a los fondos GBM. GBMDOL: 3.92% rendimiento en USD. GBMGUBL: liquidez gubernamental MXN con calificación AAA.</p>
+        <div class="pc-pills"><span class="pc-pill">GBMDOL 3.92%</span><span class="pc-pill">GBMGUBL AAA</span><span class="pc-pill">USD · MXN</span></div>
+        <div class="pc-cta-lnk">Solicitar información →</div>
+      </button>
+      <button class="pc reveal" onclick="openModal('credito')">
+        <div class="pc-top"><div class="pc-icon">🏢</div><span class="pc-arrow">↗</span></div>
+        <div class="pc-tag">Crédito</div>
+        <div class="pc-title">Crédito Simple & Revolvente</div>
+        <p class="pc-desc">Capital de trabajo desde $500K hasta $300 mdp, con y sin garantía hipotecaria. Respuesta en 72 horas con expediente completo.</p>
+        <div class="pc-pills"><span class="pc-pill">PM hasta $3 mdp</span><span class="pc-pill">12–60 meses</span></div>
+        <div class="pc-cta-lnk">Cotizar →</div>
+      </button>
+      <button class="pc reveal d1" onclick="openModal('credito')">
+        <div class="pc-top"><div class="pc-icon">🏗️</div><span class="pc-arrow">↗</span></div>
+        <div class="pc-tag">Crédito especializado</div>
+        <div class="pc-title">Crédito Empresarial & Puente</div>
+        <p class="pc-desc">Inmobiliario, naves industriales, comerciales, paneles solares. Crédito puente para desarrollos habitacionales con 65% de financiamiento. TIIE+4.</p>
+        <div class="pc-pills"><span class="pc-pill">Inmobiliario</span><span class="pc-pill">Solar 100%</span><span class="pc-pill">TIIE+4</span></div>
+        <div class="pc-cta-lnk">Cotizar →</div>
+      </button>
+      <button class="pc reveal d2" onclick="openModal('otro')">
+        <div class="pc-top"><div class="pc-icon">📋</div><span class="pc-arrow">↗</span></div>
+        <div class="pc-tag">Liquidez operativa</div>
+        <div class="pc-title">Factoraje · Arrendamiento · Fideicomisos</div>
+        <p class="pc-desc">Descuento de facturas sin generar deuda. Financiamiento de activos sin capital propio. Fideicomisos patrimoniales e inmobiliarios.</p>
+        <div class="pc-pills"><span class="pc-pill">Sin pasivo</span><span class="pc-pill">100% deducible</span></div>
+        <div class="pc-cta-lnk">Cotizar →</div>
+      </button>
+      <button class="pc reveal" onclick="openModal('otro')">
+        <div class="pc-top"><div class="pc-icon">🏭</div><span class="pc-arrow">↗</span></div>
+        <div class="pc-tag">Activos</div>
+        <div class="pc-title">Sale & Lease Back Industrial</div>
+        <p class="pc-desc">Venda su nave al 100% de su valor, arriéndela y conserve la operación total. Hasta 10 años, opción de recompra a partir del año 5.</p>
+        <div class="pc-pills"><span class="pc-pill">Hasta 10 años</span><span class="pc-pill">Aforo 100%</span><span class="pc-pill">Recompra año 5</span></div>
+        <div class="pc-cta-lnk">Cotizar →</div>
+      </button>
+      <button class="pc reveal d1" onclick="openModal('otro')">
+        <div class="pc-top"><div class="pc-icon">🔑</div><span class="pc-arrow">↗</span></div>
+        <div class="pc-tag">Crédito inmobiliario</div>
+        <div class="pc-title">Crédito Anticipo de Rentas</div>
+        <p class="pc-desc">Liquidez de largo plazo basada en flujos de arrendamiento. Garantía inmobiliaria + rentas fideicomitidas. Ideal para franquicias y corporativos.</p>
+        <div class="pc-pills"><span class="pc-pill">Flujos de rentas</span><span class="pc-pill">Fideicomisos</span></div>
+        <div class="pc-cta-lnk">Cotizar →</div>
+      </button>
+      <button class="pc reveal d2" onclick="openModal('otro')">
+        <div class="pc-top"><div class="pc-icon">🚢</div><span class="pc-arrow">↗</span></div>
+        <div class="pc-tag">Logística internacional</div>
+        <div class="pc-title">Logística & Forwarder</div>
+        <p class="pc-desc">Soluciones logísticas integrales vía Cronologistics. Marítimo, aéreo, terrestre y ferroviario con representación aduanal. C-TPAT · OEA · BAC.</p>
+        <div class="pc-pills"><span class="pc-pill">Cobertura mundial</span><span class="pc-pill">Aduanas</span></div>
+        <div class="pc-cta-lnk">Cotizar →</div>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- INVERSIÓN · FONDOS GBM -->
+<section class="inv-bg" id="inversion">
+  <div class="container">
+    <div class="sec-hdr">
+      <div class="sec-tag">Inversión · Fondos GBM</div>
+      <h2 class="sec-title">Rendimientos con <em>respaldo institucional</em></h2>
+      <p class="sec-sub">Como intermediarios de GBM, canalizamos inversión hacia sus fondos más sólidos. Datos técnicos reales de la ficha oficial GBM para que tome decisiones informadas.</p>
+    </div>
+    <div class="fondos-grid">
+
+      <!-- GBMDOL -->
+      <div class="fondo reveal">
+        <div class="fondo-head usd">
+          <div>
+            <div class="fondo-ticker">GBMDOL</div>
+            <div class="fondo-name">Deuda en Dólares · Corto Plazo · Liquidez Global</div>
+          </div>
+          <div class="fondo-rend">
+            <div class="fondo-rend-num">3.92%</div>
+            <div class="fondo-rend-lbl">Rendimiento últimos 12m · Serie A</div>
+          </div>
+        </div>
+        <div class="fondo-body">
+          <div class="fr"><span class="fr-k">Categoría</span><span class="fr-v">Liquidez · Renta Fija Global</span></div>
+          <div class="fr"><span class="fr-k">Moneda de valuación</span><span class="fr-v"><span class="fbadge b">USD</span></span></div>
+          <div class="fr"><span class="fr-k">Horizonte de inversión</span><span class="fr-v">Corto plazo</span></div>
+          <div class="fr"><span class="fr-k">Instrumentos principales</span><span class="fr-v">Bonos del Tesoro EUA · UMS · Chequeras USD</span></div>
+          <div class="fr"><span class="fr-k">Benchmark</span><span class="fr-v">S&amp;P U.S. Treasury Bill 9–12M Index</span></div>
+          <div class="fr"><span class="fr-k">Tipo de cambio</span><span class="fr-v">Cierre de jornada Banxico</span></div>
+          <div class="fr"><span class="fr-k">Liquidez</span><span class="fr-v"><span class="fbadge g">Diaria</span></span></div>
+          <div class="fr"><span class="fr-k">Nivel de riesgo</span><span class="fr-v">Alto (exposición cambiaria USD/MXN)</span></div>
+          <div class="fondo-disc">Rendimiento Serie A calculado al 30 ene 2025 – 30 ene 2026 según ficha técnica GBM. Administrado por GBM Administradora de Activos, S.A. de C.V. Los rendimientos históricos no garantizan rendimientos futuros. Capital Preciso actúa exclusivamente como intermediario.</div>
+          <div class="fondo-cta">
+            <div>
+              <div class="fondo-phone"><span>Asesor de inversiones</span>📞 662 348 2430</div>
+            </div>
+            <button class="fondo-btn" onclick="openModal('inversion')">Solicitar información</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- GBMGUBL -->
+      <div class="fondo reveal d1">
+        <div class="fondo-head mxn">
+          <div>
+            <div class="fondo-ticker">GBMGUBL</div>
+            <div class="fondo-name">Liquidez Gubernamental · MXN · Riesgo Mínimo</div>
+          </div>
+          <div class="fondo-rend">
+            <div class="fondo-rend-num" style="font-size:1.3rem;line-height:1.25">AAA<br><span style="font-size:.78rem;font-weight:600;color:#86EFAC">S1(mex) Fitch</span></div>
+            <div class="fondo-rend-lbl">Calificación de riesgo crediticio</div>
+          </div>
+        </div>
+        <div class="fondo-body">
+          <div class="fr"><span class="fr-k">Categoría</span><span class="fr-v">Liquidez · Renta Fija Gubernamental Local</span></div>
+          <div class="fr"><span class="fr-k">Moneda</span><span class="fr-v"><span class="fbadge g">MXN</span></span></div>
+          <div class="fr"><span class="fr-k">Horizonte de inversión</span><span class="fr-v">Corto plazo · Liquidez diaria</span></div>
+          <div class="fr"><span class="fr-k">Instrumentos</span><span class="fr-v">Exclusivamente gubernamentales AAA</span></div>
+          <div class="fr"><span class="fr-k">Benchmark</span><span class="fr-v">S&amp;P/BMV Sovereign Funding Rate Bond</span></div>
+          <div class="fr"><span class="fr-k">VaR promedio 12m</span><span class="fr-v">0.0012% diario — extremadamente bajo</span></div>
+          <div class="fr"><span class="fr-k">Sensibilidad al mercado</span><span class="fr-v"><span class="fbadge g">Extremadamente baja</span></span></div>
+          <div class="fr"><span class="fr-k">Calificadora</span><span class="fr-v">Fitch México S.A. de C.V.</span></div>
+          <div class="fondo-disc">Calificación S1(mex) otorgada por Fitch México — sensibilidad extremadamente baja a condiciones cambiantes de mercado. VaR promedio periodo feb 2024–feb 2025 según ficha técnica oficial GBM. Rendimientos históricos no garantizan rendimientos futuros. Capital Preciso actúa exclusivamente como intermediario.</div>
+          <div class="fondo-cta">
+            <div>
+              <div class="fondo-phone"><span>Asesor de inversiones</span>📞 662 348 2430</div>
+            </div>
+            <button class="fondo-btn" onclick="openModal('inversion')">Solicitar información</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <!-- Note -->
+    <div style="margin-top:1.5rem;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:10px;padding:1rem 1.3rem;display:flex;align-items:flex-start;gap:10px;" class="reveal">
+      <span style="font-size:1.1rem;flex-shrink:0">📌</span>
+      <div style="font-size:12px;color:var(--gray-600);line-height:1.6"><b style="color:var(--navy)">¿Cómo funciona la inversión a través de Capital Preciso?</b><br>Como intermediarios de GBM, le asesoramos para estructurar su inversión en los fondos que mejor se adaptan a su perfil de riesgo, horizonte y necesidades de liquidez. Nuestro asesor especializado le acompañará durante todo el proceso. <b>Contáctenos al 662 348 2430 para iniciar.</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- FX -->
+<section class="fx-bg" id="fx">
+  <div class="container">
+    <div class="fx-lay">
+      <div>
+        <div class="sec-tag">Liquidez cambiaria</div>
+        <h2 class="sec-title">Líneas FX<br><em>sin costo</em></h2>
+        <p class="sec-sub">Accede a divisas cuando las necesitas. Sin comisión de apertura ni mantenimiento. Úsala y paga solo lo que dispones en hasta 7 días.</p>
+        <div class="fx-feats">
+          <div class="fxf reveal"><div class="fxf-icon">💲</div><div class="fxf-title">$0 costo de línea</div><div class="fxf-desc">Sin comisión ni spread oculto. Precio interbancario en tiempo real.</div></div>
+          <div class="fxf reveal d1"><div class="fxf-icon">📅</div><div class="fxf-title">Hasta 7 días de uso</div><div class="fxf-desc">Dispón hoy, liquidas en hasta 7 días. Pagas únicamente lo utilizado.</div></div>
+          <div class="fxf reveal d2"><div class="fxf-icon">💱</div><div class="fxf-title">USD & MXN</div><div class="fxf-desc">Solventar compromisos en la moneda que su empresa necesite.</div></div>
+          <div class="fxf reveal d3"><div class="fxf-icon">📈</div><div class="fxf-title">Mejora tu flujo</div><div class="fxf-desc">Optimiza tesorería y cubre pagos a proveedores internacionales sin descapitalizarte.</div></div>
+        </div>
+        <div class="fx-phone-bar reveal">
+          <div>
+            <div class="fx-phone-lbl">Cotizaciones FX · Forwards · Coberturas · Líneas</div>
+            <div class="fx-phone-num">662 114 0100</div>
+          </div>
+          <a href="tel:6621140100" class="fx-phone-btn">Llamar ahora →</a>
+        </div>
+      </div>
+      <div class="fx-vis reveal d1">
+        <div class="fxc">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:9px">
+            <div><div class="fxc-lbl">Costo de la línea</div><div class="fx-kpi">$0</div><div class="fx-kpi-sub">sin comisión · sin margen oculto</div></div>
+            <div style="background:rgba(22,163,74,.2);border:1px solid rgba(22,163,74,.37);color:#86EFAC;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px">DISPONIBLE</div>
+          </div>
+          <div class="fxck"><div class="fxdot">✓</div><div class="fxck-txt">Precio interbancario en tiempo real — sin intermediarios adicionales</div></div>
+          <div class="fxck" style="margin-top:7px"><div class="fxdot">✓</div><div class="fxck-txt">Sin penalización por uso parcial de la línea</div></div>
+        </div>
+        <div class="fxc" style="display:grid;grid-template-columns:1fr 1fr;gap:.85rem">
+          <div><div class="fxc-lbl">Plazo de uso</div><div class="fx-kpi" style="font-size:1.95rem">7 días</div><div class="fx-kpi-sub">disponibilidad máxima</div></div>
+          <div><div class="fxc-lbl">Monedas</div><div class="fx-kpi" style="font-size:1.5rem;line-height:1.2">USD<br>MXN</div><div class="fx-kpi-sub">ambas disponibles</div></div>
+        </div>
+        <div class="fxc" style="margin-bottom:0">
+          <div style="font-size:12.5px;font-weight:700;color:rgba(255,255,255,.88);margin-bottom:6px">¿Para qué usar la línea?</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.54);line-height:1.55">Solventar compromisos con proveedores internacionales, cubrir pagos en divisa, optimizar tesorería y mejorar flujo de efectivo operativo sin descapitalizarse.</div>
+          <div style="margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.1);font-size:10.5px;color:rgba(255,255,255,.38)">Líneas sujetas a cotización individual · Capital Preciso actúa como intermediario</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CRÉDITO -->
+<section class="cred-bg" id="credito">
+  <div class="container">
+    <div class="sec-hdr">
+      <div class="sec-tag">Soluciones de crédito</div>
+      <h2 class="sec-title">El financiamiento que<br>su empresa <em>necesita</em></h2>
+      <p class="sec-sub">Gestionamos y estructuramos crédito a través de nuestros aliados financieros. Cada operación se cotiza de forma personalizada según el perfil de su empresa.</p>
+    </div>
+    <div class="cred-grid">
+      <div class="cc reveal">
+        <div class="cc-hdr" style="background:var(--navy)"><div class="cc-hdr-icon">💼</div><div><div class="cc-hdr-title">Crédito Simple sin garantía</div><div class="cc-hdr-sub">Capital de trabajo</div></div></div>
+        <div class="cc-body">
+          <div class="cr"><span class="cr-k">Personas Morales</span><span class="cr-v">Hasta $3 mdp</span></div>
+          <div class="cr"><span class="cr-k">PFAE / RESICO</span><span class="cr-v">Hasta $2 mdp</span></div>
+          <div class="cr"><span class="cr-k">Plazo</span><span class="cr-v">12 a 36 meses</span></div>
+          <div class="cr"><span class="cr-k">Tasa anual</span><span class="cr-v">19% – 36%</span></div>
+          <div class="cr"><span class="cr-k">Com. apertura</span><span class="cr-v">1% – 3%</span></div>
+          <div class="cr"><span class="cr-k">Respuesta</span><span class="cr-badge">72 hrs</span></div>
+          <div class="cc-cta">
+            <div class="cc-phone"><span>Cotizaciones crédito:</span>662 124 0695</div>
+            <button class="btn-cc" onclick="openModal('credito')">Cotizar →</button>
+          </div>
+        </div>
+      </div>
+      <div class="cc reveal d1">
+        <div class="cc-hdr" style="background:var(--navy-mid)"><div class="cc-hdr-icon">🏠</div><div><div class="cc-hdr-title">Con garantía hipotecaria</div><div class="cc-hdr-sub">Mayor capacidad de financiamiento</div></div></div>
+        <div class="cc-body">
+          <div class="cr"><span class="cr-k">Monto</span><span class="cr-v">$500K – $300 mdp</span></div>
+          <div class="cr"><span class="cr-k">Plazo</span><span class="cr-v">12 a 60 meses</span></div>
+          <div class="cr"><span class="cr-k">Aforo</span><span class="cr-v">2:1 y 3:1</span></div>
+          <div class="cr"><span class="cr-k">Inmueble</span><span class="cr-v">Zona urbana · libre gravamen</span></div>
+          <div class="cr"><span class="cr-k">Com. apertura</span><span class="cr-v">1% – 3%</span></div>
+          <div class="cr"><span class="cr-k">Tasa</span><span class="cr-badge">Preferencial</span></div>
+          <div class="cc-cta">
+            <div class="cc-phone"><span>Cotizaciones crédito:</span>662 124 0695</div>
+            <button class="btn-cc" onclick="openModal('credito')">Cotizar →</button>
+          </div>
+        </div>
+      </div>
+      <div class="cc reveal d2">
+        <div class="cc-hdr" style="background:var(--navy-dark)"><div class="cc-hdr-icon">🏗️</div><div><div class="cc-hdr-title">Crédito Puente</div><div class="cc-hdr-sub">Desarrollos habitacionales y comerciales</div></div></div>
+        <div class="cc-body">
+          <div class="cr"><span class="cr-k">Financiamiento</span><span class="cr-v">65% del proyecto</span></div>
+          <div class="cr"><span class="cr-k">Anticipo inicial</span><span class="cr-v">20%</span></div>
+          <div class="cr"><span class="cr-k">Plazo máximo</span><span class="cr-v">48 meses</span></div>
+          <div class="cr"><span class="cr-k">Tasa</span><span class="cr-v">TIIE + 4 pts</span></div>
+          <div class="cr"><span class="cr-k">Amortización</span><span class="cr-v">Por venta de unidades</span></div>
+          <div class="cr"><span class="cr-k">Garantía</span><span class="cr-badge">El propio inmueble</span></div>
+          <div class="cc-cta">
+            <div class="cc-phone"><span>Cotizaciones crédito:</span>662 124 0695</div>
+            <button class="btn-cc" onclick="openModal('credito')">Cotizar →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGÍSTICA -->
+<section class="log-bg" id="logistica">
+  <div class="container">
+    <div class="sec-hdr" style="position:relative;z-index:1">
+      <div class="sec-tag">Aliado estratégico · Cronologistics</div>
+      <h2 class="sec-title">Logística &amp; Forwarder</h2>
+      <p class="sec-sub">Soluciones logísticas integrales para importación y exportación hacia cualquier destino del mundo, con representación aduanal y cobertura global.</p>
+    </div>
+    <div class="log-grid">
+      <div class="lg-card reveal"><div class="lg-icon">🚢</div><div class="lg-title">Marítimo</div><div class="lg-desc">FCL · LCL · BB · Gráneles · Chárteres. Cobertura mundial con las principales líneas navieras internacionales.</div></div>
+      <div class="lg-card reveal d1"><div class="lg-icon">✈️</div><div class="lg-title">Aéreo</div><div class="lg-desc">Entregas ágiles y oportunas con cumplimiento de seguridad y puntualidad garantizados.</div></div>
+      <div class="lg-card reveal d2"><div class="lg-icon">🚛</div><div class="lg-title">Terrestre</div><div class="lg-desc">Cobertura nacional completa. Carga general, perecedera o especializada. Rastreo en tiempo real.</div></div>
+      <div class="lg-card reveal d3"><div class="lg-icon">🚂</div><div class="lg-title">Ferroviario</div><div class="lg-desc">Alternativa eficiente para largo recorrido, integrado a cadena logística multimodal.</div></div>
+    </div>
+    <div class="log-bottom">
+      <div class="lgf reveal">
+        <div class="lgf-title">Servicios adicionales</div>
+        <div class="lgf-item"><div class="lgdot">✓</div><div class="lgf-txt">Gestión aduanal nacional e internacional</div></div>
+        <div class="lgf-item"><div class="lgdot">✓</div><div class="lgf-txt">Planeación de rutas y control de entregas</div></div>
+        <div class="lgf-item"><div class="lgdot">✓</div><div class="lgf-txt">Almacenamiento y gestión de documentación</div></div>
+        <div class="lgf-item"><div class="lgdot">✓</div><div class="lgf-txt">Asesoría en comercio exterior e interior</div></div>
+      </div>
+      <div class="lgf reveal d1">
+        <div class="lgf-title">¿Por qué Cronologistics?</div>
+        <div class="lgf-item"><div class="lgdot">✓</div><div class="lgf-txt">Red global en puertos, aeropuertos y fronteras</div></div>
+        <div class="lgf-item"><div class="lgdot">✓</div><div class="lgf-txt">Cobertura puerta a puerta en cualquier destino</div></div>
+        <div class="lgf-item"><div class="lgdot">✓</div><div class="lgf-txt">Manejo de riesgos financieros ligados a la logística</div></div>
+        <div class="lgf-item"><div class="lgdot">✓</div><div class="lgf-txt">Certificaciones C-TPAT · OEA · BAC</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALIADOS -->
+<section class="ali-bg" id="aliados">
+  <div class="container">
+    <div class="sec-hdr" style="text-align:center">
+      <div class="sec-tag">Red de aliados</div>
+      <h2 class="sec-title">+25 instituciones financieras <em>líderes</em></h2>
+      <p class="sec-sub" style="margin:.65rem auto 0">Nuestro valor como intermediarios radica en acceder a las mejores condiciones del mercado a través de las principales instituciones financieras de México.</p>
+    </div>
+    <div class="ali-grid reveal">
+      <div class="ali-cell">GBM</div><div class="ali-cell">BASE</div><div class="ali-cell">Aspiria</div><div class="ali-cell">Arrenda+</div><div class="ali-cell">ION Financiera</div>
+      <div class="ali-cell">Konfío</div><div class="ali-cell">Cualli</div><div class="ali-cell">Credix</div><div class="ali-cell">Creze</div><div class="ali-cell">Covalto</div>
+      <div class="ali-cell">Fondeadora</div><div class="ali-cell">StoneX</div><div class="ali-cell">Xepelin</div><div class="ali-cell">HayCash</div><div class="ali-cell">hey.</div>
+      <div class="ali-cell">iBAN</div><div class="ali-cell">Bancrea</div><div class="ali-cell">Kapital</div><div class="ali-cell">BX+</div><div class="ali-cell">Banorte</div>
+      <div class="ali-cell">Afirme</div><div class="ali-cell">Swell</div><div class="ali-cell">Kapitalizer</div><div class="ali-cell">CapitalX</div><div class="ali-cell">CAPEM</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / CONTACTO -->
+<section class="cta-sec" id="contacto">
+  <div class="container">
+    <div class="cta-box">
+      <div class="sec-tag">Hablemos · Sin costo de consulta</div>
+      <div class="cta-title">Estamos listos para<br>estructurar su solución.</div>
+      <p class="cta-sub">Contáctenos directamente con el área que necesita. Su asesor especializado analizará su caso y le presentará las mejores opciones del mercado.</p>
+      <div class="cta-phones">
+        <div class="cta-chip">
+          <div class="cta-chip-lbl">💵 Inversión · GBMDOL · GBMGUBL</div>
+          <div class="cta-chip-num">662 348 2430</div>
+        </div>
+        <div class="cta-chip">
+          <div class="cta-chip-lbl">🌐 FX · Divisas · Forwards · Coberturas</div>
+          <div class="cta-chip-num">662 114 0100</div>
+        </div>
+        <div class="cta-chip">
+          <div class="cta-chip-lbl">🏦 Crédito · Logística · Otros</div>
+          <div class="cta-chip-num">662 124 0695</div>
+        </div>
+      </div>
+      <div class="cta-actions">
+        <button class="btn-cta-w" onclick="openModal()">Solicitar cotización →</button>
+        <a href="https://cronologistics.com" target="_blank" class="btn-cta-o">Cronologistics ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="foot-logo"><div class="foot-logo-badge">CP</div><b>Capital Preciso</b></div>
+        <p>Intermediario financiero independiente. Estructuramos las mejores soluciones del mercado para el crecimiento de su empresa a través de +25 instituciones aliadas.</p>
+        <div class="foot-phones">
+          <div>💵 Inversión: <a href="tel:6623482430">662 348 2430</a></div>
+          <div>🌐 FX / Divisas: <a href="tel:6621140100">662 114 0100</a></div>
+          <div>🏦 Crédito / Otros: <a href="tel:6621240695">662 124 0695</a></div>
+        </div>
+      </div>
+      <div class="fcol">
+        <div class="fcol-title">Productos</div>
+        <ul>
+          <li><a href="#fx">Derivados en FX</a></li>
+          <li><a href="#productos">Derivados Commodities</a></li>
+          <li><a href="#inversion">Inversión GBMDOL</a></li>
+          <li><a href="#inversion">Inversión GBMGUBL</a></li>
+          <li><a href="#credito">Crédito Simple</a></li>
+          <li><a href="#credito">Crédito Puente</a></li>
+          <li><a href="#fx">Líneas FX sin costo</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <div class="fcol-title">Servicios</div>
+        <ul>
+          <li><a href="#productos">Factoraje</a></li>
+          <li><a href="#productos">Arrendamiento</a></li>
+          <li><a href="#productos">Sale &amp; Lease Back</a></li>
+          <li><a href="#productos">Anticipo de Rentas</a></li>
+          <li><a href="#logistica">Logística &amp; Forwarder</a></li>
+          <li><a href="#productos">Fideicomisos</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <div class="fcol-title">Empresa</div>
+        <ul>
+          <li><a href="#aliados">Aliados comerciales</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="https://cronologistics.com" target="_blank">Cronologistics ↗</a></li>
+          <li><a href="https://gbm.com" target="_blank">GBM ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>© 2025 Capital Preciso. Todos los derechos reservados.</p>
+      <div class="foot-legal"><a href="#">Aviso de privacidad</a><a href="#">Términos de uso</a></div>
+    </div>
+    <div class="foot-int-note">⚠️ Capital Preciso es un intermediario financiero independiente. No somos emisores directos de productos financieros, créditos ni fondos de inversión. Las condiciones, tasas, rendimientos y montos son referenciales y sujetos a cotización individual. Fondos GBM administrados por GBM Administradora de Activos, S.A. de C.V. Los rendimientos históricos no garantizan rendimientos futuros. Datos técnicos GBMDOL y GBMGUBL tomados de las fichas técnicas oficiales publicadas por GBM.</div>
+  </div>
+</footer>
+
+<!-- MODAL COTIZACIÓN -->
+<div class="modal-overlay" id="modal" onclick="closeOutside(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-head-title">Solicitar cotización</div>
+        <div class="modal-head-sub">Seleccione el área · Le conectamos con el asesor correcto</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-area-lbl">¿Qué necesita cotizar o consultar?</div>
+      <div class="modal-opts">
+        <button class="mopt" onclick="pick('inversion')"><div class="mopt-icon">💵</div><div class="mopt-label">Inversión</div><div class="mopt-sub">GBMDOL · GBMGUBL · Renta Fija</div></button>
+        <button class="mopt" onclick="pick('fx')"><div class="mopt-icon">🌐</div><div class="mopt-label">FX · Divisas</div><div class="mopt-sub">Forwards · Coberturas · Líneas FX</div></button>
+        <button class="mopt" onclick="pick('credito')"><div class="mopt-icon">🏦</div><div class="mopt-label">Crédito</div><div class="mopt-sub">Simple · Empresarial · Puente</div></button>
+        <button class="mopt" onclick="pick('otro')"><div class="mopt-icon">📋</div><div class="mopt-label">Otro servicio</div><div class="mopt-sub">Factoraje · Logística · Leasing</div></button>
+      </div>
+      <div class="modal-result" id="mresult">
+        <div class="modal-result-title" id="mr-title"></div>
+        <div class="modal-result-phone" id="mr-phone"></div>
+        <div class="modal-result-desc" id="mr-desc"></div>
+        <div class="modal-btns">
+          <a class="btn-call" id="mr-call" href="#"><span>📞</span> Llamar</a>
+          <a class="btn-wa" id="mr-wa" href="#" target="_blank"><span>💬</span> WhatsApp</a>
+        </div>
+      </div>
+      <div class="modal-disc">Capital Preciso actúa como intermediario financiero independiente. Todas las operaciones requieren cotización personalizada. Sin costo de consulta.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating">
+  <a class="flt-btn w" href="https://wa.me/526621240695?text=Hola%2C%20me%20gustaría%20información%20de%20Capital%20Preciso" target="_blank">💬 WhatsApp</a>
+  <button class="flt-btn p" onclick="openModal()">Cotizar →</button>
+</div>
+
+<script>
+const C = {
+  inversion:{ lbl:'Inversión — GBMDOL · GBMGUBL · Renta Fija', ph:'6623482430', disp:'662 348 2430', desc:'Nuestro asesor de inversiones le explicará los fondos disponibles, rendimientos actuales y el proceso para acceder a GBMDOL y GBMGUBL como cliente intermediado por Capital Preciso.' },
+  fx:       { lbl:'FX · Divisas · Forwards · Coberturas · Líneas FX', ph:'6621140100', disp:'662 114 0100', desc:'Cotizamos líneas FX sin costo, forwards, options y estrategias de cobertura cambiaria en USD y MXN. Tiempo de respuesta inmediato.' },
+  credito:  { lbl:'Crédito — Simple · Empresarial · Puente', ph:'6621240695', disp:'662 124 0695', desc:'Analizamos su perfil financiero y gestionamos la mejor opción de crédito a través de nuestros aliados. Sin garantía o con garantía hipotecaria.' },
+  otro:     { lbl:'Otros servicios — Factoraje · Logística · Leasing', ph:'6621240695', disp:'662 124 0695', desc:'Factoraje, arrendamiento, Sale & Lease Back, Anticipo de Rentas, Logística y Fideicomisos. Le conectamos con el especialista adecuado.' },
+};
+function openModal(a){
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('mresult').classList.remove('show');
+  document.querySelectorAll('.mopt').forEach(o=>o.classList.remove('sel'));
+  if(a) setTimeout(()=>pick(a),80);
+}
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function closeOutside(e){ if(e.target===document.getElementById('modal')) closeModal(); }
+function pick(k){
+  const keys=['inversion','fx','credito','otro'];
+  document.querySelectorAll('.mopt').forEach((o,i)=>o.classList.toggle('sel',keys[i]===k));
+  const c=C[k];
+  document.getElementById('mr-title').textContent=c.lbl;
+  document.getElementById('mr-phone').textContent=c.disp;
+  document.getElementById('mr-desc').textContent=c.desc;
+  document.getElementById('mr-call').href='tel:'+c.ph;
+  document.getElementById('mr-wa').href='https://wa.me/52'+c.ph+'?text='+encodeURIComponent('Hola, me interesa información sobre: '+c.lbl);
+  document.getElementById('mresult').classList.add('show');
+}
+// Scroll reveal
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')})},{threshold:.07});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// Nav scroll
+window.addEventListener('scroll',()=>{ document.getElementById('navbar').style.background=window.scrollY>60?'rgba(14,30,66,.99)':'rgba(14,30,66,.97)'; });
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click',e=>{ const t=document.querySelector(a.getAttribute('href')); if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})} }); });
+// ESC close
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+</script>
+</body>
+</html>
